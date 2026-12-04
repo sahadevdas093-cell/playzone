@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152c">
+<meta name="description" content="PLAYZONE - Play free online mini games worldwide. Enjoy puzzle, arcade, racing and brain games.">
+<title>PLAYZONE - Free Online Games</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#0b1020;color:#fff;
+}
+header{
+  background:#141c36;
+  padding:17px 5%;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+  border-bottom:1px solid #283354;
+}
+.logo{font-size:27px;font-weight:900;color:#56d6ff}
+.logo span{color:#a879ff}
+nav a{
+  color:#ddd;text-decoration:none;
+  margin-left:16px;font-size:14px;
+}
+.hero{
+  text-align:center;padding:55px 15px 35px;
+  background:linear-gradient(135deg,#18264c,#321c53);
+}
+.hero h1{font-size:39px;margin-bottom:12px}
+.hero h1 span{color:#56d6ff}
+.hero p{color:#d4d9ef;font-size:15px}
+.search{
+  margin:24px auto 0;max-width:440px;
+  display:flex;background:#fff;border-radius:10px;
+  overflow:hidden;
+}
+.search input{
+  flex:1;min-width:0;padding:14px;
+  border:0;outline:none;font-size:15px;
+}
+.search button{
+  border:0;background:#6547db;
+  color:white;padding:0 18px;font-weight:bold;
+}
+.container{max-width:1100px;margin:auto;padding:25px 15px}
+.section-title{
+  font-size:23px;margin-bottom:18px;
+}
+.categories{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-bottom:25px;
+}
+.cat{
+  background:#1a2442;color:#fff;
+  padding:10px 16px;border:1px solid #33436b;
+  border-radius:20px;cursor:pointer;
+}
+.cat.active{background:#6547db}
+.games{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.game{
+  background:#17213d;border:1px solid #29375c;
+  border-radius:13px;overflow:hidden;
+  transition:.2s;
+}
+.game:hover{transform:translateY(-4px)}
+.game-icon{
+  height:115px;display:grid;place-items:center;
+  font-size:55px;background:linear-gradient(135deg,#263c70,#492c72);
+}
+.game-info{padding:13px}
+.game-info h3{font-size:16px;margin-bottom:7px}
+.game-info p{font-size:12px;color:#b9c3df;margin-bottom:12px}
+.play{
+  width:100%;border:0;border-radius:7px;
+  background:#6348e8;color:white;
+  padding:11px;font-weight:bold;cursor:pointer;
+}
+footer{
+  margin-top:35px;padding:25px 15px;
+  text-align:center;background:#141c36;
+  color:#aeb8d4;font-size:13px;line-height:2;
+}
+footer a{color:#56d6ff;text-decoration:none;margin:0 7px}
+.empty{text-align:center;padding:35px;color:#bbb;display:none}
+@media(min-width:650px){
+  .games{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:950px){
+  .games{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">PLAY<span>ZONE</span> 🎮</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#games">Games</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>PLAY. <span>ENJOY.</span> REPEAT.</h1>
+  <p>Your world of free online games. Play anywhere, anytime!</p>
+  <div class="search">
+    <input id="search" placeholder="Search your favourite game...">
+    <button onclick="filterGames()">Search</button>
+  </div>
+</section>
+
+<main class="container" id="games">
+  <h2 class="section-title">🔥 Explore Games</h2>
+  <div class="categories">
+    <button class="cat active" onclick="category('All',this)">All Games</button>
+    <button class="cat" onclick="category('Puzzle',this)">Puzzle</button>
+    <button class="cat" onclick="category('Arcade',this)">Arcade</button>
+    <button class="cat" onclick="category('Brain',this)">Brain</button>
+  </div>
+
+  <div class="games" id="gameList"></div>
+  <div class="empty" id="empty">No games found. Try another search.</div>
+</main>
+
+<footer id="about">
+  <h3>PLAYZONE 🎮</h3>
+  <p>Play Anywhere. Anytime. Worldwide.</p>
+  <p>Free browser games for everyone.</p>
+  <p>© 2026 PLAYZONE. All rights reserved.</p>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy.html">Privacy Policy</a>
+</footer>
+
+<script>
+const games=[
+ {name:"Snake Game",icon:"🐍",type:"Arcade",desc:"Eat food and grow your snake."},
+ {name:"Tic Tac Toe",icon:"❌",type:"Brain",desc:"Challenge your strategy."},
+ {name:"2048 Puzzle",icon:"🔢",type:"Puzzle",desc:"Combine numbers to reach 2048."},
+ {name:"Memory Game",icon:"🧠",type:"Brain",desc:"Match the hidden pairs."},
+ {name:"Brick Breaker",icon:"🧱",type:"Arcade",desc:"Break bricks and score points."},
+ {name:"Flying Game",icon:"🐦",type:"Arcade",desc:"Fly and avoid obstacles."},
+ {name:"Rock Paper Scissors",icon:"✊",type:"Brain",desc:"Play against the computer."},
+ {name:"Number Guess",icon:"🎯",type:"Puzzle",desc:"Find the secret number."},
+ {name:"Whack A Mole",icon:"🐹",type:"Arcade",desc:"Hit the mole and score."},
+ {name:"Color Match",icon:"🎨",type:"Puzzle",desc:"Match colors and test your brain."}
+];
+
+let selected="All";
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=games.filter(g=>
+ (selected==="All"||g.type===selected)&&
+ g.name.toLowerCase().includes(q)
+ );
+ document.getElementById("gameList").innerHTML=list.map(g=>`
+ <div class="game">
+  <div class="game-icon">${g.icon}</div>
+  <div class="game-info">
+   <h3>${g.name}</h3>
+   <p>${g.desc}</p>
+   <button class="play" onclick="alert('Game coming soon!')">▶ Play Now</button>
+  </div>
+ </div>`).join("");
+ document.getElementById("empty").style.display=list.length?"none":"block";
+}
+
+function filterGames(){render()}
+function category(type,btn){
+ selected=type;
+ document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
